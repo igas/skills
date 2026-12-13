@@ -10,6 +10,8 @@ Run at the end of a piece of work. Delete the local branches this session finish
 
 ## 1. Collect candidates
 
+Find the default branch first: read `git symbolic-ref --short refs/remotes/origin/HEAD` and strip `origin/`. If that ref is missing, use `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`.
+
 Candidates are:
 
 - the current branch, unless HEAD is detached;
@@ -39,17 +41,18 @@ git fetch --prune origin
 gh pr list --head <branch> --state all --json number,state
 ```
 
-| PR state | Action |
+| State | Action |
 | --- | --- |
 | any PR is `OPEN` | keep, still in review |
 | otherwise `MERGED` or `CLOSED` | delete |
-| no PR | keep, may hold unpublished work |
+| no PR, tip already in `origin/<default>` | delete, every commit is on the default branch |
+| no PR, otherwise | keep, may hold unpublished work |
+
+For a branch with no PR, `git merge-base --is-ancestor <branch> origin/<default>` exits 0 when its tip is already in the default branch.
 
 Done when every candidate has an action.
 
 ## 5. Switch to the default branch
-
-Read it from `git symbolic-ref --short refs/remotes/origin/HEAD` (strip `origin/`). If that ref is missing, use `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`.
 
 ```bash
 git switch <default>
@@ -64,7 +67,7 @@ Run `git branch -D <branch>` for each branch marked delete. Use `-D` because squ
 
 ## 7. Report
 
-- Deleted: each branch with its PR number and tip SHA (restore with `git branch <name> <sha>`).
+- Deleted: each branch with its PR number (or "no PR, already in `<default>`") and tip SHA (restore with `git branch <name> <sha>`).
 - Kept: each branch with its reason.
 - Now on `<default>` at `<short sha>`, plus the pull result.
 - If a kept branch belongs to a stack whose lower layers were deleted, tell the user to run `gh stack sync` to rebase the open layers.
