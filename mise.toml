@@ -1,2 +1,6 @@
 [tools]
-markdownlint-cli2 = "latest"
+"aqua:akiomik/mado" = "0.4.0"
+hk = "2.18.0"
+oxfmt = "0.72.0"
+pkl = "0.33.2"
+typos = "1.53.0"

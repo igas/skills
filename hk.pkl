@@ -1,0 +1,26 @@
+amends "hk:/Config.pkl"
+
+import "hk:/Builtins.pkl"
+// Using a coding agent? See https://hk.jdx.dev/agents
+
+steps {
+  ["byte_order_marker"] = Builtins.byte_order_marker
+  ["check_case_conflict"] = Builtins.check_case_conflict
+  ["check_merge_conflict"] = Builtins.check_merge_conflict
+  ["check_portable_filenames"] = Builtins.check_portable_filenames
+  ["check_shebang_scripts_are_executable"] = Builtins.check_shebang_scripts_are_executable
+  ["check_symlinks"] = Builtins.check_symlinks
+  ["destroyed_symlinks"] = Builtins.destroyed_symlinks
+  ["detect_private_key"] = Builtins.detect_private_key
+  ["fix_smart_quotes"] = Builtins.fix_smart_quotes
+  ["hk_validate"] = Builtins.hk_validate
+  ["mado"] = Builtins.mado
+  ["mise"] = Builtins.mise
+  ["mixed_line_ending"] = Builtins.mixed_line_ending
+  ["newlines"] = Builtins.newlines
+  ["oxfmt"] = Builtins.oxfmt
+  ["pkl"] = Builtins.pkl
+  ["pkl_format"] = Builtins.pkl_format
+  ["trailing_whitespace"] = Builtins.trailing_whitespace
+  ["typos"] = Builtins.typos
+}
