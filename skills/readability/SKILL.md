@@ -22,6 +22,13 @@ Match the surrounding indentation, list markers, and comment syntax.
 Indent continuation lines under the list item's text and repeat blockquote or comment prefixes as needed.
 Preserve docstring structure and keep directives attached to the code they govern.
 
+Next.js generates and rewrites some blocks in agent files.
+If a formatter changes one, restore it.
+Keep everything between these marker pairs byte-for-byte as found, markers included:
+
+- `<!-- BEGIN:nextjs-agent-rules -->` to `<!-- END:nextjs-agent-rules -->`
+- `<!-- BEGIN:nextjs-agent-upgrade -->` to `<!-- END:nextjs-agent-upgrade -->`
+
 ## Format Markdown
 
 When Oxfmt is available, preview the result with `oxfmt --stdin-filepath "$file" < "$file"` for a file or pipe a GitHub draft into `oxfmt --stdin-filepath draft.md`.
